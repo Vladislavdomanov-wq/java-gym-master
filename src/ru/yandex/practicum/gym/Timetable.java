@@ -4,10 +4,13 @@ import java.util.*;
 
 public class Timetable {
 
-    private /* как это хранить??? */ timetable;
+    private HashMap<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> timetable = new HashMap<>();
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
         //сохраняем занятие в расписании
+        timetable.computeIfAbsent(trainingSession.getDayOfWeek(), k -> new TreeMap<>())
+        .computeIfAbsent(trainingSession.getTimeOfDay(), k -> new ArrayList<>())
+        .add(trainingSession);
     }
 
     public /* непонятно, что возвращать */ getTrainingSessionsForDay(DayOfWeek dayOfWeek) {

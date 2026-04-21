@@ -52,7 +52,7 @@ public class Timetable {
         }
     }
 
-    public List<CounterOfTrainings> getCountByCoaches(){
+    public List<CounterOfTrainings> getCountByCoaches() {
         List<TrainingSession> allSessions = new ArrayList<>();
 
         for (DayOfWeek day : timetable.keySet()) {

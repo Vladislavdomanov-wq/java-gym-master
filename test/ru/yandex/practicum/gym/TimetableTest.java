@@ -1,5 +1,6 @@
 package ru.yandex.practicum.gym;
 
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

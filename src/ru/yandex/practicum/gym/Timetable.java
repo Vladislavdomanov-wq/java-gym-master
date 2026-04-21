@@ -7,7 +7,7 @@ public class Timetable {
     private HashMap<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> timetable = new HashMap<>();
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
-        //сохраняем занятие в расписании
+
         timetable.computeIfAbsent(trainingSession.getDayOfWeek(), k -> new TreeMap<>())
                 .computeIfAbsent(trainingSession.getTimeOfDay(), k -> new ArrayList<>())
                 .add(trainingSession);
@@ -40,6 +40,40 @@ public class Timetable {
         }
 
         return sessions;
+    }
+
+    public static class CounterOfTrainings {
+        Coach coach;
+        int count;
+
+        public CounterOfTrainings(Coach coach, int count) {
+            this.coach = coach;
+            this.count = count;
+        }
+    }
+
+    public List<CounterOfTrainings> getCountByCoaches(){
+        List<TrainingSession> allSessions = new ArrayList<>();
+
+        for (DayOfWeek day : timetable.keySet()) {
+            allSessions.addAll(getTrainingSessionsForDay(day));
+        }
+
+
+        Map<Coach, Integer> counts = new HashMap<>();
+        for (TrainingSession session : allSessions) {
+            Coach coach = session.getCoach();
+            counts.put(coach, counts.getOrDefault(coach, 0) + 1);
+        }
+
+        List<CounterOfTrainings> result = new ArrayList<>();
+        for (Map.Entry<Coach, Integer> entry : counts.entrySet()) {
+            result.add(new CounterOfTrainings(entry.getKey(), entry.getValue()));
+        }
+
+        result.sort((o1, o2) -> o2.count - o1.count);
+
+        return result;
     }
 
 

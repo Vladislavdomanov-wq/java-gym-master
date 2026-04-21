@@ -67,4 +67,9 @@ public class TimetableTest {
         //Проверить, что за понедельник в 14:00 не вернулось занятий
     }
 
+    @Test
+    void testGetCountByCoaches(){
+
+    }
+
 }
